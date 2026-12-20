@@ -1,45 +1,42 @@
-# Element Lab Arcade
+# Element Road Rally — Science Driving Game
 
-A self-contained, single-player science learning game based on the **40 element names and symbols** in the teacher's *Element Flash Cards 2024* worksheet.
+A playable, single-player driving game for learning the **40 element names and symbols** on the teacher's *Element Flash Cards 2024* handout. [Play the game on GitHub Pages](https://penzini.github.io/element-lab-arcade/) once GitHub Pages is enabled.
 
-## Play
+## How to play
 
-Once GitHub Pages is enabled, visit:
-**https://penzini.github.io/element-lab-arcade/**
+- The car drives forward automatically on a scrolling three-lane road.
+- Read the element prompt. **Steer into the lane with the correct symbol or element name** before the answer gate reaches the car.
+- Use **←/→**, **A/D**, number keys **1–3**, tap the lane buttons, or tap the track on a touchscreen.
+- Dodge orange traffic cones, collect golden energy pickups, and earn coins, scores and streaks.
+- After every five gates, an optional **writing pit stop** asks you to type a chemical symbol with exact capitalization. Pit stops are enabled by default and can be turned off on the home screen.
+- The teacher's clue is available as optional assistance while driving. Missed answers display the correct pairing right away.
 
-Or download `index.html` and open it locally in Chrome or Edge.
+## Racing modes
 
-## Game modes
+- **Eight learning roads**: five new teacher-assigned elements per road, ten gates in both directions.
+- **Quick Drive**: 12 random gates.
+- **40-Element Grand Prix**: one gate for each element.
+- **80-Gate Master Circuit**: every element both ways.
+- **Retry Missed**: study the items previously missed.
+- **Learn five cards first**: guided flashcards with audio for each road.
 
-- **Mission Adventure**: eight groups of five elements; practice both symbol → name and name → symbol.
-- **Cash Dash**: 20 mixed questions, streak rewards and optional timed play.
-- **Upgrade Shop**: spend virtual coins on game-only upgrades.
-- **Boss Challenge**: 40 questions, one per teacher-listed element.
-- **Mastery Challenge**: 80 questions, testing every element in both directions.
-- **Guided learning / review**: flashcards, teacher-provided memory clues and missed-question review.
+## Educational rules
 
-## Learning and grading
+- These are exactly the 40 *teacher-assigned* elements, **not the first 40 elements by atomic number**.
+- Symbol capitalization matters in the typing pit stops: **Ca** is right, **CA** and **ca** are not.
+- Road gates practice recognition. Pit stops and the retained original trainer provide written recall.
+- An answer completed with the teacher's clue earns fewer points and does not count toward unassisted mastery.
+- The game's progress is saved in each browser's local storage, not synced between devices. No server, ads, or student accounts.
 
-- Chemical symbols are case-sensitive, e.g. `Ca` is correct; `CA` and `ca` are not.
-- The 40 elements are teacher-selected, **not** elements 1–40 in atomic-number order.
-- Practice gives immediate feedback; exam results are shown only after completion.
-- Optional reference banks and clues help with learning but don't count as unassisted mastery.
+## Files
 
-## Progress and privacy
+- `index.html`: **Element Road Rally v3**, a standalone HTML/CSS/JavaScript driving game. Runs offline if downloaded.
+- `classic.html`: preserved Element Lab Arcade v2 with guided learning, practice, mock tests, and mastery review.
 
-Game progress is stored in the browser's local storage. The game has **no backend, no student accounts, and no tracking**. Progress is specific to the device/browser unless the student uses **Export progress** and **Import progress**.
+## GitHub Pages publishing
 
-## Publish with GitHub Pages
+The repository owner can enable GitHub Pages under **Settings → Pages → Deploy from a branch**, selecting `main` and `/(root)`. After the deployment succeeds, the game is available at **https://penzini.github.io/element-lab-arcade/**. Commits to `main` update the hosted game.
 
-Repository administrator steps:
+## Testing
 
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select **main** and **/(root)**, then **Save**.
-4. Open the site URL above after GitHub reports the deployment complete.
-
-All new commits to `main` will update the published game automatically.
-
-## Source
-
-`index.html` is a complete standalone file containing the game's HTML, CSS and JavaScript. No external dependencies are required. Keep the teacher's 40-element set intact when making changes.
+The v3 racing interface was tested in Chromium at desktop and phone viewports. A complete ten-gate mission was exercised, including lane steering, two typing pit stops, scores and the results screen. No browser runtime errors occurred in those tests.
