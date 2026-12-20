@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Element Lab Arcade v2 — 40 Teacher-Assigned Elements</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#cbd5e1;--accent:#2563eb;--accentsoft:#eff6ff;--good:#15803d;--goodbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}body{line-height:1.43}.shell{max-width:920px;margin:0 auto;padding:12px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}h1{font-size:1.18rem;margin:0;line-height:1.2}.sub{font-size:.88rem;color:var(--muted);margin-top:3px}.top-right{text-align:right;min-width:125px}.counter{font-size:.86rem;font-weight:800;color:var(--muted)}.speaking{font-size:.78rem;color:var(--accent);height:19px;font-weight:750}.progress{height:8px;overflow:hidden;background:#e2e8f0;border-radius:99px;margin:9px 0 12px}.bar{background:var(--accent);height:100%;width:0%;transition:width .18s}.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:19px;min-height:405px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.eyebrow{text-transform:uppercase;letter-spacing:.085em;font-size:.75rem;font-weight:850;color:var(--muted);margin-bottom:8px}.prompt{font-size:1.35rem;line-height:1.4;font-weight:820;max-width:720px;margin:4px auto 11px}.instruction{font-size:.95rem;max-width:760px;margin:0 auto 11px}.muted,.tiny{color:var(--muted)}.tiny{font-size:.86rem;line-height:1.45}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(790px,100%);margin:6px auto 13px}.option{border:1px solid var(--border);border-radius:13px;padding:14px;text-align:left;display:flex;flex-direction:column;align-items:flex-start}.option strong{display:block;margin-bottom:3px}.option .actions{margin-top:auto;padding-top:12px}.settings{border:1px solid var(--border);border-radius:13px;padding:13px 15px;text-align:left;width:min(790px,100%);margin:6px auto 10px}.settings strong{display:block;margin-bottom:7px}.setting{display:flex;align-items:flex-start;gap:9px;margin:8px 0;cursor:pointer}.setting input{margin-top:4px;accent-color:var(--accent)}.controlrow{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.controlrow label{display:flex;flex-direction:column;gap:3px;flex:1;min-width:180px;font-weight:750;font-size:.83rem}.controlrow select,.controlrow input{min-height:42px;padding:8px;border-radius:10px;border:1px solid var(--border);color:var(--text);background:#fff;font:inherit;font-weight:600}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}.actions.left{justify-content:flex-start}button{min-height:44px;padding:9px 14px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--text);font:inherit;font-weight:760;cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:hover:not(:disabled){filter:brightness(.96)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}button:disabled{opacity:.6;cursor:default}.flashcard{width:min(470px,100%);min-height:225px;padding:22px;border:2px solid #b5cae7;border-radius:17px;background:linear-gradient(135deg,#fff,#f3f8ff);display:flex;flex-direction:column;justify-content:center;align-items:center;margin:12px auto;box-shadow:0 8px 20px rgba(30,41,59,.05)}.flashlabel{text-transform:uppercase;color:var(--muted);font-size:.82rem;font-weight:750;letter-spacing:.09em}.flashmain{font-size:clamp(2.7rem,8vw,4.8rem);font-weight:900;line-height:1.05;margin:12px auto 9px;overflow-wrap:anywhere}.flashmain.word{font-size:clamp(2rem,6vw,3.4rem)}.flashback{border-top:1px solid #d6e0ee;margin:10px auto 0;padding-top:9px;width:100%;font-size:1.23rem;font-weight:850}.clue{color:#475569;margin-top:9px;font-size:.92rem;max-width:610px}.tip{background:var(--accentsoft);border:1px solid #bfdbfe;border-radius:10px;padding:10px 13px;margin:8px auto;max-width:670px;text-align:left;font-size:.9rem}.hero{font-size:clamp(2.55rem,8vw,5rem);font-weight:900;line-height:1.13;margin:5px auto 10px;max-width:760px;overflow-wrap:anywhere}.hero.word{font-size:clamp(2rem,6vw,3.7rem)}.answer{display:flex;flex-direction:column;width:min(370px,100%);text-align:left;gap:5px;margin:5px auto 0}.answer label{font-size:.84rem;font-weight:800;color:var(--muted)}.answer input{width:100%;min-height:58px;padding:8px 12px;border:3px solid var(--border);border-radius:12px;text-align:center;font-size:1.55rem;font-weight:850;outline:none}.answer input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.11)}.answer input:disabled{color:#475569;background:#f8fafc}.feedback{width:min(700px,100%);margin:11px auto 0;border-radius:11px;padding:11px 13px;text-align:left;font-weight:710}.feedback.good{color:var(--good);background:var(--goodbg);border:1px solid #86efac}.feedback.bad{color:var(--bad);background:var(--badbg);border:1px solid #fca5a5}.feedback.neutral{color:#334155;background:#f1f5f9;border:1px solid #cbd5e1}.bank{width:min(750px,100%);border:1px solid var(--border);border-radius:12px;margin:10px auto 0;padding:9px 13px;background:#f8fafc;text-align:left;font-size:.88rem}.bank summary{cursor:pointer;font-weight:800}.bank-grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.bankitem{padding:4px 8px;background:white;border:1px solid #dbe2ea;border-radius:7px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}.info-table{width:min(770px,100%);border-collapse:collapse;font-size:.88rem;text-align:left;margin:8px auto}.info-table th,.info-table td{border-bottom:1px solid #e2e8f0;padding:7px 10px}.info-table th{background:#f1f5f9}.info-table td:nth-child(2){font-weight:850}.result{width:min(760px,100%);text-align:left}.score{text-align:center;font-size:1.2rem;font-weight:850;margin:5px auto 10px}.result h2{font-size:1rem;margin:13px 0 7px}.result-list{list-style:none;padding:0;margin:0}.result-list li{padding:10px 11px;border:1px solid var(--border);border-radius:10px;margin:6px 0;background:#fff}.right{color:var(--good);font-weight:850}.wrong{color:var(--bad);font-weight:850}.footer{font-size:.78rem;color:var(--muted);text-align:center;margin:9px auto}.details-link{color:var(--accent);text-decoration:underline;cursor:pointer}.sectionmeta{font-size:.84rem;color:var(--muted);font-weight:750;margin:3px 0 8px}.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 12px}.stat{padding:6px 11px;border-radius:9px;border:1px solid var(--border);font-size:.83rem;font-weight:780;color:#475569;background:#f8fafc}#feedbackSlot{width:100%}@media(max-width:620px){.shell{padding:8px}.panel{padding:15px 11px;min-height:360px}.options{grid-template-columns:1fr}.actions button{flex:1}.top-right{text-align:right}.controlrow label{min-width:100%}.prompt{font-size:1.17rem}.flashcard{min-height:210px}}
+
+/* Element Arcade v2: game layer over the original trainer */
+:root{--accent:#6754e8;--accentsoft:#f0efff;--bg:#eef1fa;--border:#d4d9ec}
+.shell{max-width:1050px}
+.panel{min-height:440px;justify-content:flex-start;gap:0}
+body{background:radial-gradient(circle at 14% 0,#e5e7ff 0,transparent 28%),radial-gradient(circle at 88% 15%,#dcf7fc 0,transparent 28%),#eef1fa}
+.top h1{font-size:1.26rem;letter-spacing:-.028em}.top{align-items:center}
+.arcadeBanner{width:100%;border-radius:20px;padding:22px;color:#f7faff;text-align:left;background:linear-gradient(125deg,#151d43,#293e83 70%,#4a45a5);position:relative;overflow:hidden;margin-bottom:17px;isolation:isolate}
+.arcadeBanner:before{content:'';position:absolute;width:330px;height:330px;border:2px solid #a5b8ff33;border-radius:50%;right:-115px;top:-175px;box-shadow:0 0 0 42px #a5b8ff14,0 0 0 95px #a5b8ff0b;z-index:-1}
+.bannerLine{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.arcadeBrand{font-weight:950;letter-spacing:-.05em;font-size:clamp(1.75rem,5vw,2.8rem);line-height:1.04;color:#fff}
+.arcadeTag{color:#b5caff;font-size:.73rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.arcadeBanner p{max-width:550px;color:#dbe4ff;font-size:.95rem;margin:9px 0 0}
+.arcadeRobot{flex:none;width:112px;height:112px;position:relative;filter:drop-shadow(0 9px 7px #0005)}
+.robotHead{height:72px;width:90px;position:absolute;left:11px;top:21px;border-radius:21px 21px 25px 25px;background:linear-gradient(150deg,#7ee9ff,#31a5df);border:5px solid #b4f7ff;box-shadow:inset 0 -12px 0 #206ab954}
+.robotHead:before{content:'';height:17px;width:17px;border-radius:50%;background:#fffbc4;position:absolute;top:-25px;left:30px;box-shadow:0 0 0 5px #84d5f2}
+.robotEye{position:absolute;width:16px;height:24px;background:#162a5a;border-radius:50%;top:20px;left:17px;box-shadow:32px 0 #162a5a}
+.robotMouth{width:24px;height:7px;position:absolute;left:28px;top:48px;background:#f9ffff;border-radius:50%}
+.arcadeWallet{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 5px}
+.walletPill{background:#ffffff17;border:1px solid #ffffff36;border-radius:100px;padding:8px 12px;font-size:.87rem;font-weight:800;color:#fff}
+.walletPill strong{color:#ffeb88}
+.walletPill strong.blue{color:#a5ebff}
+.tinyOnDark{font-size:.81rem;color:#dce5ff}
+.gameHeading{align-self:flex-start;width:100%;text-align:left;font-size:1.12rem;font-weight:950;margin:4px 0 10px;color:#1e2e58}
+.gameCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;width:100%;margin:1px auto 13px}
+.gameCard{display:flex;flex-direction:column;text-align:left;border-radius:16px;padding:15px;border:1px solid #d9e0f5;background:#fff;box-shadow:0 3px 10px #2238700b}
+.gameCard.purple{border-top:5px solid #7160e9}.gameCard.teal{border-top:5px solid #11a3aa}.gameCard.amber{border-top:5px solid #e9a12f}
+.gameCard b{font-size:1.03rem;color:#192b4e}.gameCard p{color:#5d6980;font-size:.85rem;line-height:1.45;margin:5px 0 13px;flex:1}
+.gameIcon{font-size:1.65rem;margin-bottom:8px;line-height:1.2}
+.gameCard button{margin-top:auto;width:100%}
+button.goldButton{background:#ffd86c;border-color:#e8b93c;color:#372d16}
+button.neonButton{background:#22b6b4;color:#042a35;border-color:#22b6b4}
+button.darkButton{background:#263764;color:#fff;border-color:#263764}
+.zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;margin-bottom:11px}
+.zone{border:1px solid #cfdaeb;background:#f9fbff;padding:10px;min-height:80px;display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:left;position:relative}
+.zone:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 4px 10px #233a6420}
+.zone strong{font-size:.89rem}.zone span{font-size:.75rem;color:#64748b;font-weight:600}
+.zone.clear{background:#e8fff4;border-color:#83d9b4}.zone.next{border:2px solid #7360ea;background:#f2f0ff}
+.gameArea{width:min(870px,100%);margin:0 auto;text-align:center}
+.gameStatus{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;width:100%;margin:6px auto 12px}
+.gameStatus .statusBox{font-size:.84rem;font-weight:850;padding:8px 12px;background:#f2f5fe;border:1px solid #d7def1;border-radius:11px}
+.statusBox.gold{background:#fff5cf;border-color:#f1db90;color:#785616}
+.gameTitle{font-size:1.06rem;font-weight:900;color:#53618c;margin:0 0 7px;letter-spacing:.015em}
+.gameQuestion{font-size:1.35rem;font-weight:850;line-height:1.22;margin:10px 0 5px}
+.gameHero{font-size:clamp(3.2rem,10vw,5.8rem);font-weight:1000;letter-spacing:-.04em;line-height:1.1;margin:5px auto 13px;overflow-wrap:anywhere;color:#182d64}
+.gameHero.word{font-size:clamp(2rem,6vw,3.5rem)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:9px auto 10px;width:min(680px,100%)}
+.choices button{min-height:66px;border:2px solid #dce2f1;background:#fafbff;font-size:1.11rem;font-weight:860;padding:10px;border-radius:12px}
+.choices button small{color:#667396;font-weight:800;padding-right:6px}
+.choices button:hover:not(:disabled){border-color:#7060e8;background:#f2f0ff}
+.gameInput{display:flex;flex-direction:column;align-items:stretch;gap:7px;width:min(500px,100%);margin:6px auto 0}
+.gameInput input{font-size:1.55rem;min-height:58px;border:3px solid #d7dff4;border-radius:12px;padding:10px 12px;text-align:center;font-weight:850;color:#23355a;background:#fff}
+.gameInput input:focus{outline:3px solid #b2b4ff;border-color:#7160e9}
+.gameHelp{font-size:.79rem;color:#65728c;margin:7px auto 2px}
+.gameFeedback{background:#eefbf0;border:1px solid #83cba3;border-radius:13px;padding:15px;margin:9px auto;width:min(730px,100%);text-align:left}
+.gameFeedback.bad{background:#fff1f1;border-color:#f1b5b5}.gameFeedback h3{margin:0 0 6px;font-size:1.25rem}
+.gameFeedback .bigCorrection{font-size:1.5rem;font-weight:950;margin:5px 0}
+.gameReward{font-weight:950;color:#8f6216;font-size:1.11rem;margin-top:6px}
+.gameHelpArea{width:min(750px,100%);margin:10px auto}
+.gameBank{max-height:135px;overflow:auto}
+.bankPair{padding:4px 9px;margin:4px;border:1px solid #e0e6f4;background:#fff;border-radius:8px;display:inline-block;font-size:.84rem;font-weight:730;user-select:none;pointer-events:none}
+.gameClue{background:#eff9ff;border:1px solid #b3daef;border-radius:11px;padding:12px;margin:10px auto;text-align:left;width:min(680px,100%)}
+.gameShopGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin:10px auto}
+.shopItem{border-radius:14px;border:1px solid #d8e0f1;padding:15px;background:#f9fbff;text-align:left;display:flex;flex-direction:column;align-items:flex-start}
+.shopItem strong{font-size:1.03rem}.shopItem p{color:#64748b;font-size:.87rem;line-height:1.5;margin:8px 0 12px;flex:1}.shopItem button{width:100%}
+.shopNote{background:#fff9df;border:1px solid #efdda3;padding:10px 13px;border-radius:12px;font-size:.86rem;margin:5px 0 9px;text-align:left;width:100%}
+.gameReport{width:min(790px,100%);text-align:left;margin:9px auto}.gameReport h3{margin:11px 0 6px}
+.gameResultRows{padding:0;margin:0;list-style:none}.gameResultRows li{border:1px solid #e0e5ef;padding:10px 12px;border-radius:9px;margin-bottom:7px;background:#fff}
+.gameResultRows li.bad{border-color:#f7baba;background:#fff8f8}
+.gameFoot{font-size:.8rem;color:#64748b;margin-top:7px}
+.medal{font-size:2.2rem;margin:0 auto 2px;display:block}
+#gameButtons{width:100%}
+.gameActions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:11px auto 4px}
+.gameActions button{flex:0 0 auto}
+.classicTools{width:100%;border-top:1px dashed #cad4e9;margin-top:16px;padding-top:12px}
+.classicTools summary{cursor:pointer;text-align:left;font-weight:860;color:#32436a;background:#f1f3ff;padding:12px 15px;border-radius:10px}
+.classicTools .options{margin-top:12px}
+.bossNotice{font-size:.91rem;color:#677490;max-width:670px;line-height:1.5;margin:6px auto}
+.settingMini{margin:3px 0 13px;text-align:left;width:100%;font-size:.87rem;color:#50617d}
+.settingMini select{margin-left:7px;border:1px solid #cdd5eb;padding:8px;border-radius:9px;background:#fff;font:inherit}
+.bannerMini{width:100%;border-radius:13px;background:linear-gradient(115deg,#172348,#273866);color:#fff;padding:14px;margin-bottom:12px;text-align:left}
+.confetti{position:fixed;z-index:20;pointer-events:none;width:10px;height:10px;border-radius:2px;animation:flyout 800ms ease-out forwards}
+@keyframes flyout{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(430deg)}}
+@media(max-width:760px){.gameCards{grid-template-columns:1fr}.zones{grid-template-columns:repeat(2,minmax(0,1fr))}.gameShopGrid{grid-template-columns:1fr}.arcadeBanner{padding:17px}.arcadeRobot{width:83px;height:105px;transform:scale(.8);transform-origin:center}.choices{grid-template-columns:1fr}.gameActions button{flex:1}.gameCards p{margin-bottom:8px}.gameCard{padding:13px}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}.zone{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><div><h1>Element Lab Arcade · Science</h1><div class="sub">40-element name &amp; symbol game · Teacher-assigned list</div></div><div class="top-right"><div class="counter" id="counter">Ready</div><div class="speaking" id="speaking" aria-live="polite"></div></div></header>
+  <div class="progress" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="bar" id="bar"></div></div>
+  <main class="panel" id="panel"></main>
+  <div class="footer">v2 · Inspired by classroom quiz games · Teacher’s exact 40 elements · Single player · Offline Chrome and Edge</div>
+</div>
+<script>
+(() => {
+'use strict';
+// Exactly the 40 elements, in the order and with the memory clues printed in the teacher's sheet.
+// The first number is the LIST position in the sheet, NOT the element's atomic number.
+const ELEMENTS = [
+[1,'C','carbon','Coal, diamonds, graphite in pencils'],
+[2,'N','nitrogen','Fertilizer, welding'],
+[3,'O','oxygen','Needed for respiration and combustion'],
+[4,'Ca','calcium','Chalk, bones, teeth'],
+[5,'H','hydrogen','Rocket fuel, welding'],
+[6,'Si','silicon','Computer chips, glass, sand'],
+[7,'Al','aluminum','Cans, foil, pots and pans'],
+[8,'Fe','iron','Construction, cars'],
+[9,'Na','sodium','In table salt'],
+[10,'Mg','magnesium','Airplane parts, bicycles, flares'],
+[11,'K','potassium','fertilizers'],
+[12,'Ti','titanium','Structural metals, skeletal surgery'],
+[13,'F','fluorine','Reduces cavities'],
+[14,'Rn','radon','Cancer treatment'],
+[15,'S','sulfur','Gunpowder, matches'],
+[16,'Pt','platinum','Jewelry, medical/dental instruments'],
+[17,'Ni','nickel','Plating, coins'],
+[18,'Cu','copper','Coins, electrical wires'],
+[19,'Zn','zinc','Plating, batteries'],
+[20,'Ag','silver','Plating, jewelry'],
+[21,'Sn','tin','Tin cans, plating'],
+[22,'Au','gold','Jewelry, plating'],
+[23,'Hg','mercury','Barometers, thermometers'],
+[24,'Pb','lead','Automobile batteries, sinkers, shot'],
+[25,'He','helium','Inflating balloons'],
+[26,'Ne','neon','Lights'],
+[27,'Cl','chlorine','Bleach, water purification'],
+[28,'I','iodine','Antiseptic'],
+[29,'U','uranium','Fuel for nuclear power'],
+[30,'W','tungsten','Light bulb filaments'],
+[31,'Be','beryllium','Gives emeralds and aquamarines color'],
+[32,'Li','lithium','Used to make medications'],
+[33,'P','phosphorus','Used to make materials glow (toys, clocks)'],
+[34,'Ar','argon','Gas used to fill light bulbs'],
+[35,'Co','cobalt','Used to make blue glass'],
+[36,'Cr','chromium','Decorative coating for other metals'],
+[37,'Ba','barium','Used to make spark plugs'],
+[38,'Pu','plutonium','Used in atomic bombs and nuclear reactors'],
+[39,'Br','bromine','Used as a worm pesticide'],
+[40,'Mn','manganese','Hard steel for rifles and bank vaults']
+].map(([id,symbol,name,clue])=>({id,symbol,name,clue}));
+const $=id=>document.getElementById(id),panel=$('panel'),progress=$('progress'),bar=$('bar'),counter=$('counter'),speaking=$('speaking');
+const STORE='science-elements-40-teacher-2024-v1';
+const defaultSettings={scope:'0',direction:'both',practiceLength:'10',bank:false,hints:true,audio:true,speed:'0.88',voice:''};
+let saved={};try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')||{}}catch(e){}
+const settings={...defaultSettings,...(saved.settings||{})};let marks=saved.marks||{};
+let mode='home',state={},lastLearnGroup=0,speechVersion=0;
+const shuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const directionLabel=dir=>dir==='name'?'Symbol → Name':'Name → Symbol';
+const questionKey=q=>q.element.id+':'+q.direction;
+function saveLocal(){try{localStorage.setItem(STORE,JSON.stringify({settings,marks}))}catch(e){}}
+function setProgress(done,total,label){const value=total?Math.round(100*done/total):0;bar.style.width=value+'%';progress.setAttribute('aria-valuenow',String(value));counter.textContent=label||`${done} / ${total}`}
+function stopAudio(){speechVersion++;try{window.speechSynthesis?.cancel()}catch(e){}speaking.textContent=''}
+function englishVoice(){if(!('speechSynthesis' in window))return null;const voices=window.speechSynthesis.getVoices();return voices.find(v=>v.voiceURI===settings.voice)||voices.find(v=>/Google US English/i.test(v.name))||voices.find(v=>/Google.*English/i.test(v.name)&&v.lang?.startsWith('en'))||voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang?.startsWith('en'))||null}
+function sayName(name,automatic=false){if(automatic&&!settings.audio)return;if(!('speechSynthesis' in window)){speaking.textContent='Audio unavailable in this browser';return;}stopAudio();const version=speechVersion;const utter=new SpeechSynthesisUtterance(name);utter.lang='en-US';utter.rate=Number(settings.speed)||.88;utter.pitch=1;const voice=englishVoice();if(voice)utter.voice=voice;speaking.textContent='Speaking…';utter.onend=utter.onerror=()=>{if(version===speechVersion)speaking.textContent=''};try{window.speechSynthesis.speak(utter)}catch(e){speaking.textContent='Audio unavailable'}}
+function setMark(q,ok,assisted){const key=questionKey(q),old=marks[key]||{attempts:0,correct:0,last:'unseen'};old.attempts++;if(ok&&!assisted)old.correct++;old.last=(ok&&!assisted)?'correct':'missed';marks[key]=old;saveLocal()}
+function mastered(){return Object.values(marks).filter(v=>v.last==='correct').length}
+function missedPairs(){return Object.keys(marks).filter(k=>marks[k].last==='missed').map(k=>{const [id,dir]=k.split(':');const element=ELEMENTS.find(e=>e.id===Number(id));return element?{element,direction:dir}:null}).filter(Boolean)}
+function selectedGroup(){const scope=settings.scope;if(scope==='all')return ELEMENTS;const g=Number(scope);return ELEMENTS.slice(g*5,g*5+5)}
+function groupName(g){return `Group ${Number(g)+1} · Elements ${Number(g)*5+1}–${Number(g)*5+5}`}
+function nextButton(id,text='Next'){return `<button class="primary" id="${id}">${esc(text)}</button>`}
+function home(){stopArcadeTimer();stopAudio();mode='home';state={};setProgress(0,0,'Ready');renderHome()}
+function renderHome(){
+const opts=Array.from({length:8},(_,i)=>`<option value="${i}">${groupName(i)}</option>`).join('');
+const misses=missedPairs();
+panel.innerHTML=`${gameHomeHTML()}<div class="eyebrow">Lesson 1 · 40 teacher-assigned elements</div>
+<div class="prompt">Learn the symbol and name of each element.</div>
+<div class="instruction">Start with five at a time, then practice recalling <b>names from symbols</b> and <b>symbols from names</b>. The memory clues come from the teacher's handout.</div>
+<div class="stats"><div class="stat">${mastered()} / 80 directions mastered</div><div class="stat">${misses.length} to review</div></div>
+<div class="settings"><strong>Choose what to study</strong><div class="controlrow">
+<label>Element set<select id="scope"><option value="all">All 40 elements</option>${opts}</select></label>
+<label>Recall direction<select id="direction"><option value="both">Both directions</option><option value="name">Symbol → Name</option><option value="symbol">Name → Symbol</option></select></label>
+<label>Practice length<select id="practiceLength"><option value="10">10 questions</option><option value="20">20 questions</option><option value="all">Every selected question</option></select></label>
+</div><div class="tiny" style="margin-top:8px">The group numbers follow the teacher's list, not atomic numbers. The full mock exams always cover all 40 assigned elements.</div></div>
+<div class="options">
+<div class="option"><strong>Guided learning</strong><div class="tiny">Flip symbol/name flash cards in groups of five. Read teacher clues, hear the name, then check yourself.</div><div class="actions left"><button class="primary" id="learn">Start learning</button></div></div>
+<div class="option"><strong>Practice recall</strong><div class="tiny">Type answers. Get corrections immediately. Missed items stay on your review list until answered without help.</div><div class="actions left"><button class="primary" id="practice">Start practice</button></div></div>
+<div class="option"><strong>40-question mock quiz</strong><div class="tiny">Each element appears once; 20 ask for names and 20 ask for symbols. No hints or answer feedback until the end.</div><div class="actions left"><button id="quiz40">Mock quiz · 40</button></div></div>
+<div class="option"><strong>80-question mastery quiz</strong><div class="tiny">Every element is tested <b>both ways</b>. Answers and scoring are withheld until completion.</div><div class="actions left"><button id="quiz80">Mastery quiz · 80</button></div></div>
+</div>
+<div class="settings"><strong>Optional learning accommodations</strong>
+<label class="setting"><input type="checkbox" id="bank" ${settings.bank?'checked':''}><span><b>Reference bank</b><br><span class="tiny">A non-clickable, unpaired list of answers; works in practice and quiz if enabled. It cannot fill answers.</span></span></label>
+<label class="setting"><input type="checkbox" id="hints" ${settings.hints?'checked':''}><span><b>Teacher's memory clues during practice</b><br><span class="tiny">Clues require a button press and never appear during mock quizzes.</span></span></label>
+<label class="setting"><input type="checkbox" id="audio" ${settings.audio?'checked':''}><span><b>Automatically say element names during guided learning</b><br><span class="tiny">Audio uses your computer's English text-to-speech voice. The answer is not spoken in questions asking you to name an element.</span></span></label>
+<div class="controlrow"><label>Speech speed<select id="speed"><option value="0.78">Extra clear</option><option value="0.88">Deliberate (default)</option><option value="1">Normal</option></select></label><label>English voice<select id="voice"><option value="">Browser default / Google if available</option></select></label></div>
+</div>
+<div class="actions"><button id="review" ${misses.length?'':'disabled'}>Review ${misses.length} missed question${misses.length===1?'':'s'}</button><button id="reference">See all 40 elements</button><button id="reset">Clear saved progress</button></div>
+<div class="tip"><b>Teacher's symbol rules:</b> A symbol has 1, 2, or 3 letters. The <b>first letter is uppercase</b>; any later letters are lowercase. In this trainer, symbol capitalization counts.</div></details>`;
+for(const k of ['scope','direction','practiceLength','speed']){$(k).value=settings[k];$(k).onchange=()=>{settings[k]=$(k).value;saveLocal()}}
+for(const k of ['bank','hints','audio']){$(k).onchange=()=>{settings[k]=$(k).checked;saveLocal()}}
+$('learn').onclick=()=>startLearn(settings.scope==='all'?0:Number(settings.scope));
+$('practice').onclick=()=>startPractice();$('quiz40').onclick=()=>startQuiz(40);$('quiz80').onclick=()=>startQuiz(80);
+$('review').onclick=()=>startReview();$('reference').onclick=renderReference;
+$('reset').onclick=()=>{if(confirm('Clear all saved correct and missed-question progress on this browser?')){marks={};saveLocal();renderHome()}};
+fillVoices();wireGameHome();
+}
+function fillVoices(){const sel=$('voice');if(!sel||!('speechSynthesis' in window))return;const eng=window.speechSynthesis.getVoices().filter(v=>v.lang?.toLowerCase().startsWith('en'));
+const picked=settings.voice;sel.innerHTML='<option value="">Preferred Google English / browser default</option>'+eng.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');sel.value=[...sel.options].some(o=>o.value===picked)?picked:'';sel.onchange=()=>{settings.voice=sel.value;saveLocal()};
+if('speechSynthesis' in window)window.speechSynthesis.onvoiceschanged=()=>{if(mode==='home')fillVoices()};
+}
+function renderReference(){stopAudio();mode='reference';setProgress(0,0,'Reference');const rows=ELEMENTS.map(e=>`<tr><td>${e.id}</td><td>${esc(e.symbol)}</td><td>${esc(e.name)}</td><td>${esc(e.clue)}</td></tr>`).join('');panel.innerHTML=`<div class="eyebrow">Teacher handout · Full reference</div><div class="prompt">All 40 names and symbols</div><div class="tiny">List # is the order on the teacher's sheet, not atomic number.</div><div style="width:100%;overflow:auto"><table class="info-table"><thead><tr><th>List #</th><th>Symbol</th><th>Element</th><th>Teacher's memory clue</th></tr></thead><tbody>${rows}</tbody></table></div><div class="actions">${nextButton('home','Back to start')}</div>`;$('home').onclick=home;$('home').focus()}
+function startLearn(group){stopAudio();mode='learn';lastLearnGroup=group;state={group,items:ELEMENTS.slice(group*5,group*5+5),index:0,face:'symbol',revealed:false,knew:0,need:[]};renderLearn()}
+function renderLearn(){if(state.index>=state.items.length){learnDone();return;}const e=state.items[state.index];setProgress(state.index,state.items.length,`${state.index+1} / 5`);const symbolFront=state.face==='symbol';const front=symbolFront?e.symbol:e.name;const back=symbolFront?e.name:e.symbol;
+panel.innerHTML=`<div class="eyebrow">Guided learning · ${groupName(state.group)}</div><div class="prompt">Look at the front. Try to remember the other side.</div><div class="sectionmeta">Card ${state.index+1} of 5 · Teacher list #${e.id}</div>
+<div class="flashcard" aria-label="Study flash card"><div class="flashlabel">${symbolFront?'Atomic symbol':'Element name'}</div><div class="flashmain ${symbolFront?'':'word'}">${esc(front)}</div>${state.revealed?`<div class="flashback">${symbolFront?'Element name':'Atomic symbol'}: ${esc(back)}</div><div class="clue">Memory clue: ${esc(e.clue)}</div>`:'<div class="tiny">Think of the answer before revealing it.</div>'}</div>
+${state.revealed?`<div class="actions"><button id="hear">Hear element name</button><button id="switch">Switch sides</button><button id="again">Need more study</button>${nextButton('knew','I knew it · Next')}</div>`:`<div class="actions"><button id="switch">Switch sides</button>${nextButton('flip','Reveal answer')}</div>`}
+<div class="actions"><button id="home">Back to start</button></div><div class="tip">A symbol starts with a capital letter. Example: <b>Ca</b>, not <b>CA</b> or <b>ca</b>. One-letter symbols are uppercase.</div>`;
+$('home').onclick=home;$('switch').onclick=()=>{stopAudio();state.face=state.face==='symbol'?'name':'symbol';state.revealed=false;renderLearn()};
+if(!state.revealed){$('flip').onclick=()=>{state.revealed=true;renderLearn();sayName(e.name,true)};$('flip').focus()}
+else{$('hear').onclick=()=>sayName(e.name);$('again').onclick=()=>learnAdvance(false);$('knew').onclick=()=>learnAdvance(true);$('knew').focus()}
+}
+function learnAdvance(knew){stopAudio();const e=state.items[state.index];if(knew)state.knew++;else state.need.push(e);state.index++;state.revealed=false;renderLearn()}
+function learnDone(){setProgress(5,5,'Group complete');panel.innerHTML=`<div class="eyebrow">Finished · ${groupName(state.group)}</div><div class="prompt">Now try recalling these five.</div><div class="stats"><div class="stat">${state.knew} cards marked “I knew it”</div><div class="stat">${state.need.length} marked “Need more study”</div></div><div class="instruction">A quick check asks for both the names and symbols, so each of these five elements is tested twice.</div>
+<div class="actions">${nextButton('checkGroup','Quick check · 10 questions')}<button id="repeat">Repeat these flash cards</button>${state.group<7?`<button id="nextGroup">Learn next five</button>`:''}<button id="home">Start menu</button></div>`;
+$('checkGroup').onclick=()=>startPractice({items:state.items,fromLearn:true});$('repeat').onclick=()=>startLearn(state.group);if($('nextGroup'))$('nextGroup').onclick=()=>startLearn(state.group+1);$('home').onclick=home;$('checkGroup').focus()}
+function makePairs(items,direction){const out=[];for(const element of items){if(direction==='both'||direction==='name')out.push({element,direction:'name'});if(direction==='both'||direction==='symbol')out.push({element,direction:'symbol'})}return out}
+function startPractice({items=null,fromLearn=false,review=false,questions=null}={}){stopAudio();mode='practice';const pool=items||(questions?[...new Map(questions.map(q=>[q.element.id,q.element])).values()]:selectedGroup());let queue=questions?shuffle(questions):shuffle(makePairs(pool,items?'both':settings.direction));if(!questions&&!items&&settings.practiceLength!=='all')queue=queue.slice(0,Number(settings.practiceLength));state={queue,index:0,responses:[],records:[],checked:false,hintShown:false,bankOpen:false,fromLearn,review,activeItems:items||pool,bankNames:shuffle((items||pool).map(e=>e.name)),bankSymbols:shuffle((items||pool).map(e=>e.symbol))};renderQuestion()}
+function startReview(){const missed=missedPairs();if(!missed.length){home();return;}startPractice({review:true,questions:missed})}
+function startQuiz(length){stopAudio();mode='quiz';let queue;if(length===40){const elements=shuffle(ELEMENTS);queue=elements.map((element,i)=>({element,direction:i<20?'name':'symbol'}));queue=shuffle(queue)}else queue=shuffle(makePairs(ELEMENTS,'both'));
+state={queue,index:0,responses:[],records:[],checked:false,hintShown:false,bankOpen:false,activeItems:ELEMENTS,bankNames:shuffle(ELEMENTS.map(e=>e.name)),bankSymbols:shuffle(ELEMENTS.map(e=>e.symbol)),length};renderQuestion()}
+function answerFor(q){return q.direction==='name'?q.element.name:q.element.symbol}
+function validAnswer(q,s){const v=(s||'').trim();return q.direction==='name'?v.toLowerCase()===q.element.name.toLowerCase():v===q.element.symbol}
+function bankHTML(q){if(!settings.bank)return '';const vals=q.direction==='name'?state.bankNames:state.bankSymbols;return `<details class="bank" id="bankDetails" ${state.bankOpen?'open':''}><summary>Reference bank · ${q.direction==='name'?'names':'symbols'} (optional accommodation)</summary><div class="bank-grid">${vals.map(v=>`<span class="bankitem" draggable="false">${esc(v)}</span>`).join('')}</div><div class="tiny" style="margin-top:7px">This is a reference only. It cannot fill answers. Names and symbols are not paired.</div></details>`}
+function renderQuestion(){const q=state.queue[state.index];if(!q){results();return;}stopAudio();setProgress(state.index,state.queue.length,`${state.index+1} / ${state.queue.length}`);
+const inQuiz=mode==='quiz',checked=!!state.checked;const prompt=q.direction==='name'?'What is the element name?':'What is the correct chemical symbol?';const show=q.direction==='name'?q.element.symbol:q.element.name;
+const heroClass=q.direction==='name'?'':'word';const inputLabel=q.direction==='name'?'Type the full element name':'Type the exact symbol';const response=state.responses[state.index]||'';
+const feedback=checked?feedbackHTML(q,state.records[state.index]):'';
+const hintBlock=!inQuiz&&state.hintShown?`<div class="tip"><b>Teacher's clue:</b> ${esc(q.element.clue)}<div class="tiny">An answer after using a clue counts as assisted, not mastered.</div></div>`:'';
+const controls=inQuiz?`${nextButton('next',state.index===state.queue.length-1?'Finish quiz':'Save & next')}`:
+checked?`${q.direction==='name'?'<button id="hear">Hear name</button>':''}${nextButton('next',state.index===state.queue.length-1?'See results':'Next question')}`:
+`${settings.hints?'<button id="hint">Show teacher clue</button>':''}${q.direction==='symbol'?'<button id="hear">Hear name</button>':''}${nextButton('check','Check answer')}`;
+panel.innerHTML=`<div class="eyebrow">${inQuiz?'Mock quiz':state.review?'Missed-question review':'Guided practice'} · ${directionLabel(q.direction)}</div>
+<div class="sectionmeta">Question ${state.index+1} of ${state.queue.length} · No atomic number needed</div>
+<div class="prompt">${prompt}</div><div class="hero ${heroClass}">${esc(show)}</div>
+<div class="answer"><label for="answer">${inputLabel}</label><input id="answer" type="text" value="${esc(response)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${checked?'disabled':''} aria-describedby="answerTip"></div>
+<div class="tiny" id="answerTip">${q.direction==='symbol'?'Capitalization matters: first letter uppercase, remaining letters lowercase.':'Spell the name correctly; upper/lowercase is accepted.'}</div>
+${hintBlock}${bankHTML(q)}<div id="feedbackSlot" aria-live="polite">${feedback}</div>
+<div class="actions"><button id="home">Exit to start</button>${controls}</div>
+${inQuiz?'<div class="tiny">Your answers are saved. Scoring, clues, and corrections appear only after the last question.</div>':''}`;
+$('home').onclick=()=>{if(inQuiz&&state.index>0&&!confirm('Leave the mock quiz? Unsaved quiz progress will be lost.'))return;home()};
+const inp=$('answer');if(!checked){inp.oninput=()=>state.responses[state.index]=inp.value;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const primary=inQuiz?$('next'):$('check');primary?.click()}};inp.focus()}else $('next')?.focus();
+if($('bankDetails')){$('bankDetails').addEventListener('toggle',()=>{state.bankOpen=$('bankDetails').open});$('bankDetails').addEventListener('copy',e=>e.preventDefault());$('bankDetails').addEventListener('dragstart',e=>e.preventDefault());$('bankDetails').addEventListener('contextmenu',e=>e.preventDefault())}
+if($('hint'))$('hint').onclick=()=>{state.hintShown=true;renderQuestion()};
+if($('hear'))$('hear').onclick=()=>sayName(q.element.name);
+if($('check'))$('check').onclick=checkAnswer;
+if($('next'))$('next').onclick=advance;
+}
+function feedbackHTML(q,record){if(!record)return '';const a=answerFor(q);const submitted=(record.given||'').trim();if(record.correct&&!record.assisted)return `<div class="feedback good">Correct: <b>${esc(a)}</b>. This question is counted as mastered.</div>`;
+if(record.correct&&record.assisted)return `<div class="feedback neutral">Correct with help: <b>${esc(a)}</b>. Try it again without a clue to master it.</div>`;
+const caseNote=q.direction==='symbol'?'<div class="tiny">Remember: first letter uppercase, remaining letters lowercase. Symbols must match exactly.</div>':'';
+return `<div class="feedback bad">Not quite. You wrote <b>${submitted?esc(submitted):'(blank)'}</b>.<div>Correct answer: <b>${esc(a)}</b></div><div class="tiny">Teacher's clue: ${esc(q.element.clue)}</div>${caseNote}</div>`}
+function checkAnswer(){if(state.checked||mode!=='practice')return;const q=state.queue[state.index],given=(state.responses[state.index]||'').trim();if(!given){const slot=$('feedbackSlot');slot.innerHTML='<div class="feedback neutral">Type an answer before checking.</div>';$('answer').focus();return;}const correct=validAnswer(q,given);const assisted=state.hintShown;const record={given,correct,assisted};state.records[state.index]=record;setMark(q,correct,assisted);state.checked=true;renderQuestion()}
+function advance(){if(mode==='quiz'){state.responses[state.index]=$('answer').value}if(state.index<state.queue.length-1){state.index++;state.checked=false;state.hintShown=false;renderQuestion()}else results()}
+function results(){stopAudio();const quiz=mode==='quiz';if(quiz){state.records=state.queue.map((q,i)=>{const given=state.responses[i]||'';const correct=validAnswer(q,given);const record={given,correct,assisted:false};setMark(q,correct,false);return record})}
+const earned=state.records.filter(r=>r&&r.correct&&!r.assisted).length,total=state.queue.length;const missed=state.queue.filter((q,i)=>{const r=state.records[i];return !r||!r.correct||r.assisted});const allDetails=state.queue.map((q,i)=>resultRow(q,state.records[i],i));
+setProgress(total,total,'Results');const percent=Math.round(earned*100/Math.max(1,total));const resultsHTML=`<div class="eyebrow">${quiz?'Mock quiz complete':state.review?'Review complete':'Practice complete'}</div><div class="prompt">${percent}% · Your results</div><div class="score">${earned} / ${total} correct without help</div>
+<div class="stats"><div class="stat">${missed.length} need review</div><div class="stat">${mastered()} / 80 mastered overall</div></div>
+<div class="tiny">Symbol capitalization counts. Element names are checked for correct spelling. ${settings.bank?'The optional reference bank was enabled.':''}</div>
+<div class="result"><h2>Corrections and missed answers</h2>${missed.length?`<ul class="result-list">${state.queue.map((q,i)=>({q,r:state.records[i],i})).filter(({r})=>!r||!r.correct||r.assisted).map(({q,r,i})=>resultRow(q,r,i)).join('')}</ul>`:'<div class="feedback good">No missed answers in this round.</div>'}
+<details style="margin-top:12px"><summary class="details-link">Show every question and its answer</summary><ul class="result-list">${allDetails.join('')}</ul></details></div>
+<div class="actions">${missed.length?nextButton('retryMisses',`Practice these ${missed.length} questions`):''}<button id="again">Repeat same kind of session</button>${state.fromLearn&&lastLearnGroup<7?'<button id="nextGroup">Learn the next five</button>':''}<button id="home">Back to start</button></div>`;
+const repeatMode=mode,quizCount=state.length,repeatFromLearn=state.fromLearn,originalActive=state.activeItems;
+mode='results';panel.innerHTML=resultsHTML;
+if($('retryMisses'))$('retryMisses').onclick=()=>startPractice({questions:missed});
+$('again').onclick=()=>repeatMode==='quiz'?startQuiz(quizCount):startPractice({items:repeatFromLearn?originalActive:null,fromLearn:repeatFromLearn});
+if($('nextGroup'))$('nextGroup').onclick=()=>startLearn(lastLearnGroup+1);
+$('home').onclick=home;($('retryMisses')||$('again')).focus();
+}
+function resultRow(q,r,i){const a=answerFor(q),given=(r?.given||'').trim(),good=r?.correct&&!r?.assisted;const status=good?'Correct':r?.correct?'Correct with clue':'Incorrect';return `<li><div><b>#${i+1} · ${esc(directionLabel(q.direction))} · ${esc(q.direction==='name'?q.element.symbol:q.element.name)}</b></div><div class="${good?'right':'wrong'}">${status} · Your answer: ${given?esc(given):'(blank)'}</div><div>Correct answer: <b>${esc(a)}</b></div><div class="tiny">Teacher's memory clue: ${esc(q.element.clue)}</div></li>`}
+
+/* Offline science game layer. All element names, symbols and clues come from teacher list above. */
+const GAME_STORE='science-elements-40-arcade-v2';
+const gameDefaults={coins:0,xp:0,booster:0,lab:0,hints:2,shields:0,zones:Array(8).fill(0),bestDash:0,bestBoss:0,bestMastery:0,maxStreak:0,totalCorrect:0,questionCount:0,playStyle:'mixed',bank:false,speedTimer:true,achievements:[]};
+let gameSave={...gameDefaults};try{const old=JSON.parse(localStorage.getItem(GAME_STORE)||'null');if(old&&typeof old==='object')gameSave={...gameSave,...old,zones:Array.isArray(old.zones)?old.zones.slice(0,8):gameDefaults.zones}}catch(e){}
+let g=null,arcadeTimer=null,arcadeLast=null;
+function saveGame(){try{localStorage.setItem(GAME_STORE,JSON.stringify(gameSave))}catch(e){}}
+function stopArcadeTimer(){if(arcadeTimer){clearInterval(arcadeTimer);arcadeTimer=null}}
+function fmtCash(n){return '$'+Math.max(0,Math.floor(n)).toLocaleString('en-US')}
+function rank(){return Math.floor(gameSave.xp/300)+1}
+function hud(){return `<div class="arcadeWallet"><div class="walletPill">🪙 Coins <strong>${fmtCash(gameSave.coins)}</strong></div><div class="walletPill">⚡ Level <strong class="blue">${rank()}</strong></div><div class="walletPill">🧪 Lab <strong class="blue">${gameSave.lab}/5</strong></div><div class="walletPill">🏅 Mastered <strong class="blue">${mastered()}/80</strong></div></div>`}
+function robot(){return `<div class="arcadeRobot" aria-hidden="true"><div class="robotHead"><i class="robotEye"></i><i class="robotMouth"></i></div></div>`}
+function stars(score){return score>=10?'★★★':score>=8?'★★☆':score>=7?'★☆☆':'☆☆☆'}
+function gameHomeHTML(){
+const nextIndex=gameSave.zones.findIndex(n=>n<7);const ready=nextIndex<0?8:nextIndex+1;
+return `<section class="arcadeBanner" aria-label="Element Lab Arcade"><div class="bannerLine"><div><div class="arcadeTag">Science mission · 40 teacher-assigned elements</div><div class="arcadeBrand">ELEMENT LAB<br>ARCADE</div><p>Discover symbols, earn coins, upgrade your lab and become a name-and-symbol master.</p></div>${robot()}</div>${hud()}<div class="tinyOnDark">Study for real: the 40 assigned elements, not the first 40 on the periodic table.</div></section>
+<div class="gameHeading">🎮 Choose your game</div>
+<div class="settingMini">Answer style <select id="arcadeStyle" aria-label="Select game answer style"><option value="mixed">Mixed: choices + typing</option><option value="type">All typing · test-ready</option><option value="choice">Multiple choice · easy start</option></select> <label style="display:inline-block;margin-left:9px"><input type="checkbox" id="arcadeBank" ${gameSave.bank?'checked':''}> Protected reference bank</label> <label style="display:inline-block;margin-left:9px"><input type="checkbox" id="arcadeTimerToggle" ${gameSave.speedTimer?'checked':''}> 3-minute Cash Dash timer</label></div>
+<div class="gameCards">
+ <div class="gameCard purple"><div class="gameIcon">🚀</div><b>Mission adventure</b><p>Eight zones of five elements. Beat a 10-question mission to earn stars and coins.</p><button class="primary" id="gAdventure">Play Zone ${ready}</button></div>
+ <div class="gameCard teal"><div class="gameIcon">⚡</div><b>Cash Dash</b><p>20 random questions from all 40 elements. Build a combo and earn bigger rewards.</p><button class="neonButton" id="gDash">Play Cash Dash</button></div>
+ <div class="gameCard amber"><div class="gameIcon">🏆</div><b>Boss Challenge</b><p>40 typed questions, one per element, or the full 80-question mastery exam. Results wait until the end.</p><button class="goldButton" id="gBoss">Face the Boss</button></div>
+</div>
+<div class="gameHeading">🗺️ Your eight science zones</div>
+<div class="zones">${ELEMENTS.filter((e,i)=>i%5===0).map((e,i)=>`<button class="zone ${gameSave.zones[i]>=7?'clear':i+1===ready?'next':''}" data-zone="${i}"><strong>Zone ${i+1} ${gameSave.zones[i]>=7?'✓':''}</strong><span>Elements ${i*5+1}–${i*5+5}</span><span aria-label="Best score ${gameSave.zones[i]} of 10">${stars(gameSave.zones[i])} · best ${gameSave.zones[i]}/10</span></button>`).join('')}</div>
+<div class="gameActions"><button class="darkButton" id="gShop">🛒 Upgrade lab</button><button id="gReview" ${missedPairs().length?'':'disabled'}>🔁 Fix misses (${missedPairs().length})</button><button id="gStudy">📚 Flashcards</button><button id="gBoss80">🎓 Mastery exam · 80</button><button id="gSave">💾 Export progress</button><button id="gLoad">📂 Import progress</button><input id="gLoadFile" type="file" accept=".json,application/json" hidden></div>
+<div class="tiny" style="width:100%;margin:0 0 9px;text-align:left">All rewards are <b>game-only coins</b>. Progress is saved in this browser. The reference bank offers help during missions, but bank-assisted answers do not count toward mastery. Quiz modes stay strict.</div>
+<details class="classicTools"><summary>📖 Open the original trainer: guided learning, practice, quizzes, settings and complete reference</summary>`;
+}
+function wireGameHome(){
+$('arcadeStyle').value=gameSave.playStyle;
+$('arcadeStyle').onchange=()=>{gameSave.playStyle=$('arcadeStyle').value;saveGame()};
+$('arcadeBank').onchange=()=>{gameSave.bank=$('arcadeBank').checked;saveGame()};$('arcadeTimerToggle').onchange=()=>{gameSave.speedTimer=$('arcadeTimerToggle').checked;saveGame()};
+$('gAdventure').onclick=()=>startArcade('zone',Math.max(0,gameSave.zones.findIndex(n=>n<7)));
+$('gDash').onclick=()=>startArcade('dash');
+$('gBoss').onclick=()=>startArcade('boss');
+$('gShop').onclick=()=>showShop('home');
+$('gReview').onclick=()=>startArcade('review');
+$('gStudy').onclick=()=>startLearn(Math.max(0,gameSave.zones.findIndex(n=>n<7)));
+$('gBoss80').onclick=()=>startArcade('mastery');
+$('gSave').onclick=exportGame;
+$('gLoad').onclick=()=>$('gLoadFile').click();
+$('gLoadFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(obj?.format!=='science-elements-arcade-v2'||!obj.game||typeof obj.marks!=='object')throw new Error('Not an Element Lab Arcade save file.');if(!confirm('Replace saved game and mastery progress on this device with this file?'))return;const data=obj.game;gameSave={...gameDefaults,...data,zones:Array.isArray(data.zones)?data.zones.slice(0,8):Array(8).fill(0)};marks=obj.marks||{};saveGame();saveLocal();home()}catch(err){alert('Could not import this file: '+err.message)}};
+panel.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>startArcade('zone',Number(b.dataset.zone)));
+}
+function exportGame(){const blob=new Blob([JSON.stringify({format:'science-elements-arcade-v2',savedAt:new Date().toISOString(),game:gameSave,marks},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Element_Lab_Arcade_Progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
+function choicesFor(q){const match=answerFor(q);const pool=ELEMENTS.map(e=>q.direction==='name'?e.name:e.symbol).filter(v=>v!==match);const same=shuffle(pool.filter(v=>v[0].toLowerCase()===match[0].toLowerCase()));const others=shuffle(pool.filter(v=>!same.includes(v)));return shuffle([match,...same.slice(0,2),...others].slice(0,4))}
+function isChoice(index){if(g.kind==='boss'||g.kind==='mastery'||g.kind==='review')return false;return g.style==='choice'||(g.style==='mixed'&&index%5<2)}
+function startArcade(kind,zone=0){stopArcadeTimer();stopAudio();mode='arcade';let queue=[],timeLimit=0;
+if(kind==='zone')queue=shuffle(makePairs(ELEMENTS.slice(zone*5,zone*5+5),'both'));
+if(kind==='dash'){queue=shuffle(makePairs(ELEMENTS,'both')).slice(0,20);timeLimit=gameSave.speedTimer?180:0}
+if(kind==='boss'){const list=shuffle(ELEMENTS);queue=shuffle(list.map((element,i)=>({element,direction:i<20?'name':'symbol'})))}
+if(kind==='mastery')queue=shuffle(makePairs(ELEMENTS,'both'));
+if(kind==='review')queue=shuffle(missedPairs());
+if(!queue.length){home();return}
+const strict=kind==='boss'||kind==='mastery';g={kind,zone,queue,index:0,records:[],responses:Array(queue.length).fill(''),aided:Array(queue.length).fill(false),choices:[],answered:false,style:kind==='review'?'type':gameSave.playStyle,combo:0,bestCombo:0,totalReward:0,helped:false,bankOpen:false,coinsAtStart:gameSave.coins,strict,seconds:timeLimit,expiresAt:timeLimit?Date.now()+timeLimit*1000:0,finished:false};
+arcadeLast={kind,zone};renderArcadeQuestion();
+if(timeLimit){arcadeTimer=setInterval(()=>{if(!g||g.kind!=='dash'||g.finished){stopArcadeTimer();return}g.seconds=Math.max(0,Math.ceil((g.expiresAt-Date.now())/1000));const el=$('gTimer');if(el)el.textContent=formatTime(g.seconds);if(g.seconds===0){stopArcadeTimer();endArcade()}},250)}
+}
+function formatTime(seconds){const n=Math.max(0,seconds);return `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`}
+function arcadeQuestionLabel(){return {zone:`Zone ${g.zone+1} · The teacher's #${g.zone*5+1}–${g.zone*5+5}`,dash:'Cash Dash · All 40 elements',boss:'Boss Challenge · 40 unique elements',mastery:'Mastery Exam · Every element both ways',review:'Missed-question repair'}[g.kind]}
+function displayBank(q){if(!gameSave.bank||g.strict)return '';const pool=shuffle(ELEMENTS.map(e=>q.direction==='name'?e.name:e.symbol));return `<details class="bank gameBank" id="gBank"><summary>Optional protected ${q.direction==='name'?'name':'symbol'} bank · 40 mixed answers</summary><div style="margin-top:8px">${pool.map(v=>`<span class="bankPair" draggable="false">${esc(v)}</span>`).join('')}</div><div class="tiny">The bank is a learning aid. It cannot fill answers. Opening it marks the current question assisted.</div></details>`}
+function renderArcadeQuestion(){if(!g||g.finished)return;const q=g.queue[g.index];if(!q){endArcade();return}stopAudio();g.choices=(!g.strict&&isChoice(g.index))?choicesFor(q):[];
+setProgress(g.index,g.queue.length,`${g.index+1} / ${g.queue.length}`);
+const show=q.direction==='name'?q.element.symbol:q.element.name;
+const prompt=q.direction==='name'?'Which element is this symbol?':'Type the exact chemical symbol for:';
+const choice=g.choices.length>0;
+const time=g.kind==='dash'?`<div class="statusBox">⏱️ <span id="gTimer">${formatTime(g.seconds)}</span></div>`:'';
+const help=g.strict?`<p class="bossNotice">Exam rules: type every answer. No clues, no feedback and no scoring until you finish. Symbol capitalization counts.</p>`:`<div class="gameHelp">${choice?'Tap a choice or press 1–4.':'Type your answer and press Enter.'} Correct symbols must use exact capitalization: e.g., <b>Ca</b>.</div>`;
+panel.innerHTML=`<div class="gameArea"><div class="gameTitle">${arcadeQuestionLabel()}</div><div class="gameStatus"><div class="statusBox">🎯 ${g.index+1}/${g.queue.length}</div><div class="statusBox gold">🪙 ${fmtCash(gameSave.coins)}</div><div class="statusBox">🔥 Combo ${g.combo}</div>${time}${!g.strict?`<div class="statusBox">💡 ${gameSave.hints} clues</div><div class="statusBox">🛡️ ${gameSave.shields} shields</div>`:''}</div><div class="gameQuestion">${q.direction==='name'?'Name this element':'Write its symbol'}</div><div class="gameHero ${q.direction==='symbol'?'word':''}">${esc(show)}</div>
+${choice?`<div class="choices" role="group" aria-label="Choose your answer">${g.choices.map((v,i)=>`<button type="button" data-answer="${i}"><small>${i+1}.</small>${esc(v)}</button>`).join('')}</div>`:
+`<form class="gameInput" id="gForm"><label for="gAnswer" class="tiny" style="text-align:left">${q.direction==='name'?'Element name':'Exact chemical symbol'}</label><input id="gAnswer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${esc(g.responses[g.index]||'')}" aria-label="${q.direction==='name'?'Element name':'Chemical symbol'}"><button class="primary" type="submit">${g.strict?(g.index===g.queue.length-1?'Finish exam':'Save and next'):'Check answer'}</button></form>`}
+${help}${g.strict?'':`<div class="gameActions"><button id="gClue" ${gameSave.hints?'':'disabled'}>💡 Use clue (${gameSave.hints})</button><button id="gReveal">Reveal / skip</button>${q.direction==='symbol'?'<button id="gSpeak">🔊 Hear name</button>':''}</div><div id="gClueBox"></div>${displayBank(q)}`}
+<div class="gameActions"><button id="gQuit">← Back to arcade</button></div></div>`;
+const quit=$('gQuit');quit.onclick=()=>{if(g.index>0&&!confirm('Exit this round? The current round will not count as complete. Coins already earned are saved.'))return;stopArcadeTimer();g=null;home()};
+if(choice){panel.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>submitArcade(g.choices[Number(b.dataset.answer)]));}
+else{$('gForm').onsubmit=e=>{e.preventDefault();const val=$('gAnswer').value;g.responses[g.index]=val;if(g.strict){g.records.push({given:val,correct:validAnswer(q,val),assisted:false,hidden:true});g.index++;if(g.index>=g.queue.length)endArcade();else renderArcadeQuestion()}else submitArcade(val)};$('gAnswer').focus()}
+if(!g.strict){
+ if($('gClue'))$('gClue').onclick=()=>{if(g.helped||gameSave.hints<=0)return;gameSave.hints--;saveGame();g.helped=true;$('gClueBox').innerHTML=`<div class="gameClue"><b>Teacher's memory clue:</b> ${esc(q.element.clue)}<div class="tiny">You can earn a few coins with help, but it will not count as mastered.</div></div>`;$('gClue').disabled=true;$('gClue').textContent='Clue used';if($('gAnswer'))$('gAnswer').focus()};
+ if($('gReveal'))$('gReveal').onclick=()=>submitArcade('',true);
+ if($('gSpeak'))$('gSpeak').onclick=()=>sayName(q.element.name);
+ if($('gBank'))$('gBank').addEventListener('toggle',e=>{if(e.target.open)g.helped=true});
+}
+}
+function gameKeyHandler(e){if(mode!=='arcade'||!g||g.strict||!g.choices.length||g.answered)return;const k=Number(e.key);if(k>=1&&k<=4&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const btn=panel.querySelector(`[data-answer="${k-1}"]`);btn?.click()}}
+document.addEventListener('keydown',gameKeyHandler);
+function confettiBurst(){if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;const colors=['#27baba','#fdcc5c','#7c67f3','#f37696'];for(let i=0;i<22;i++){const c=document.createElement('span');c.className='confetti';c.style.left=(48+Math.random()*10)+'vw';c.style.top='37vh';c.style.background=colors[i%colors.length];c.style.setProperty('--dx',(Math.random()*450-225)+'px');c.style.setProperty('--dy',(Math.random()*-210-50)+'px');document.body.appendChild(c);setTimeout(()=>c.remove(),850)}}
+function submitArcade(raw,skipped=false){if(!g||g.finished||g.answered||g.strict)return;const q=g.queue[g.index],given=(raw||'').trim();if(!given&&!skipped){const inp=$('gAnswer');if(inp){inp.focus();inp.setAttribute('placeholder','Try an answer first');}return}
+const correct=!skipped&&validAnswer(q,given);const assisted=g.helped;let prize=0,shielded=false;
+if(correct){g.combo++;g.bestCombo=Math.max(g.bestCombo,g.combo);gameSave.maxStreak=Math.max(gameSave.maxStreak,g.combo);const choice=isChoice(g.index);prize=assisted?5:(choice?15:30)+Math.min(g.combo,5)*5+gameSave.booster*10;gameSave.coins+=prize;gameSave.xp+=assisted?2:choice?10:20;gameSave.totalCorrect++}else{if(gameSave.shields>0){gameSave.shields--;shielded=true}else g.combo=0}
+g.totalReward+=prize;gameSave.questionCount++;saveGame();setMark(q,correct,assisted);
+g.responses[g.index]=given;g.records.push({given,correct,assisted,prize,shielded,choice:isChoice(g.index)});g.answered=true;
+const hero=q.direction==='name'?q.element.symbol:q.element.name;
+setProgress(g.index+1,g.queue.length,`${g.index+1} / ${g.queue.length}`);
+panel.innerHTML=`<div class="gameArea"><div class="gameTitle">${arcadeQuestionLabel()}</div><div class="gameStatus"><div class="statusBox">🎯 ${g.index+1}/${g.queue.length}</div><div class="statusBox gold">🪙 ${fmtCash(gameSave.coins)}</div><div class="statusBox">🔥 Combo ${g.combo}</div></div><div class="gameHero ${q.direction==='symbol'?'word':''}" style="margin:9px auto">${esc(hero)}</div><div class="gameFeedback ${correct?'':'bad'}" aria-live="polite"><h3>${correct?'✓ Correct!':'✕ Not quite'}</h3><div>${correct&&assisted?'You used a clue or word bank, so this is assisted practice.':correct?'Nice recall. Keep your streak going.':'You need another look at this one.'}</div><div class="bigCorrection">${esc(q.element.name)} = ${esc(q.element.symbol)}</div><div>${given?`You answered <b>${esc(given)}</b>.`:'You revealed the answer.'}</div><div class="clue"><b>Teacher's clue:</b> ${esc(q.element.clue)}</div>${correct?`<div class="gameReward">+${fmtCash(prize)} ${assisted?'assisted reward':'coins earned'} · ${g.combo} streak</div>`:`<div class="tiny">${shielded?'🛡️ Your shield protected your combo.':'Your combo resets after a miss.'} You can practice missed questions later.</div>`}</div><div class="gameActions"><button id="gNext" class="primary">${g.index===g.queue.length-1?'Finish mission →':'Next question →'}</button><button id="gQuit">Back to arcade</button>${q.direction==='name'?'<button id="gHear">🔊 Hear name</button>':''}</div></div>`;
+$('gNext').onclick=()=>{g.index++;g.answered=false;g.helped=false;if(g.index>=g.queue.length)endArcade();else renderArcadeQuestion()};
+$('gQuit').onclick=()=>{stopArcadeTimer();g=null;home()};
+if($('gHear'))$('gHear').onclick=()=>sayName(q.element.name);
+$('gNext').focus();if(correct&&!assisted&&g.combo%5===0)confettiBurst();
+}
+function endArcade(){if(!g||g.finished)return;stopArcadeTimer();stopAudio();g.finished=true;
+if(g.strict){for(let i=0;i<g.queue.length;i++){const q=g.queue[i],record=g.records[i]||{given:'',correct:false,assisted:false};setMark(q,record.correct,false);if(record.correct){gameSave.totalCorrect++;gameSave.coins+=10;gameSave.xp+=15;g.totalReward+=10}gameSave.questionCount++}}
+const total=g.queue.length;const count=g.records.length;const assistedCount=g.records.filter(r=>r.correct&&r.assisted).length;const correct=g.records.filter(r=>r.correct&&!r.assisted).length;const missed=g.queue.map((q,i)=>({q,i,record:g.records[i]})).filter(x=>!x.record?.correct||x.record?.assisted);
+let outcome='Mission complete!';if(g.kind==='zone'){const old=gameSave.zones[g.zone];gameSave.zones[g.zone]=Math.max(old,correct);outcome=correct>=7?'Zone cleared!':'Zone practice complete';}
+if(g.kind==='dash'){gameSave.bestDash=Math.max(gameSave.bestDash,correct);outcome='Cash Dash complete';}
+if(g.kind==='boss'){gameSave.bestBoss=Math.max(gameSave.bestBoss,correct);outcome='Boss Challenge complete';}
+if(g.kind==='mastery'){gameSave.bestMastery=Math.max(gameSave.bestMastery,correct);outcome='Mastery Exam complete';}
+if(g.kind==='review')outcome='Repair round complete';
+if(g.kind==='zone'&&correct===10&&!gameSave.achievements.includes('Perfect Mission'))gameSave.achievements.push('Perfect Mission');
+if(gameSave.zones.every(x=>x>=7)&&!gameSave.achievements.includes('All Eight Zones'))gameSave.achievements.push('All Eight Zones');
+if(mastered()===80&&!gameSave.achievements.includes('80/80 Mastery'))gameSave.achievements.push('80/80 Mastery');
+const lastKind=g.kind,lastZone=g.zone,full=correct===total,remaining=total-count;
+saveGame();mode='arcade-end';setProgress(count,total,'Complete');
+const levelBtn=lastKind==='zone'&&lastZone<7&&correct>=7?`<button class="neonButton" id="gNextZone">Next Zone ${lastZone+2} →</button>`:'';
+const details=missed.map(x=>`<li class="bad"><b>${esc(x.q.direction==='name'?x.q.element.symbol:x.q.element.name)}</b> · ${directionLabel(x.q.direction)}<br>You: <b>${esc(x.record?.given||'(blank)')}</b> · Correct: <b>${esc(answerFor(x.q))}</b><div class="tiny">${esc(x.q.element.clue)}</div></li>`).join('');
+panel.innerHTML=`<div class="gameArea"><span class="medal" aria-hidden="true">${full?'🏆':correct>=Math.ceil(total*.7)?'🥇':'🔬'}</span><div class="gameTitle">${outcome}</div><div class="prompt">${correct} / ${total} correct without help ${remaining?`· ${remaining} not reached`:''}</div><div class="gameStatus">${assistedCount?`<div class="statusBox">${assistedCount} assisted</div>`:''}<div class="statusBox gold">🪙 +${fmtCash(g.totalReward)} earned</div><div class="statusBox">🔥 Best combo ${g.bestCombo}</div><div class="statusBox">🏅 ${mastered()}/80 mastered</div></div>${lastKind==='zone'?`<div class="gameQuestion">${stars(correct)}</div><div class="tiny">7/10 clears a zone. 8/10 earns two stars; 10/10 earns three.</div>`:''}
+<div class="gameActions" id="gameButtons">${levelBtn}<button class="primary" id="gRepeat">Play again</button><button class="darkButton" id="gShopHere">🛒 Upgrade lab</button><button id="gHome">← Arcade home</button></div>
+<div class="gameReport"><h3>${missed.length?'Review these answers':'Excellent — no misses!'}</h3>${missed.length?`<ul class="gameResultRows">${details}</ul>`:'<div class="feedback good">Every question was answered correctly without help.</div>'}${missed.length?'<button id="gRepair">Practice missed questions</button>':''}
+<details style="margin-top:12px"><summary class="details-link">View all questions and correct answers</summary><ul class="gameResultRows">${g.queue.map((q,i)=>`<li><b>#${i+1} ${esc(q.direction==='name'?q.element.symbol:q.element.name)}</b> → ${esc(answerFor(q))} · <b>${g.records[i]?.correct?'✓':'✕'}</b></li>`).join('')}</ul></details></div></div>`;
+$('gRepeat').onclick=()=>startArcade(lastKind,lastZone);
+$('gShopHere').onclick=()=>showShop('end');
+$('gHome').onclick=home;
+if($('gNextZone'))$('gNextZone').onclick=()=>startArcade('zone',lastZone+1);
+if($('gRepair'))$('gRepair').onclick=()=>startArcade('review');
+($('gNextZone')||$('gRepeat')).focus();if(full)confettiBurst();
+}
+function showShop(from='home'){stopAudio();stopArcadeTimer();mode='shop';let items=[
+{name:'Coin Booster',emoji:'⚡',level:`Level ${gameSave.booster}/3`,desc:'Earn 10 extra coins for every unassisted correct answer, per booster level.',cost:gameSave.booster>=3?null:200+gameSave.booster*150,buy:()=>gameSave.booster++},
+{name:'Hint Pack',emoji:'💡',level:`${gameSave.hints} remaining`,desc:'Add 3 teacher-clue hints. Answers after using hints help learning but do not count as mastered.',cost:75,buy:()=>gameSave.hints+=3},
+{name:'Combo Shield',emoji:'🛡️',level:`${gameSave.shields} shields ready`,desc:'Protect your correct-answer combo from one wrong answer. The wrong answer still counts as missed.',cost:110,buy:()=>gameSave.shields++},
+{name:'Build Your Lab',emoji:'🧪',level:`Lab level ${gameSave.lab}/5`,desc:'Upgrade your virtual science lab and collect the Lab Builder badge at level 5.',cost:gameSave.lab>=5?null:150+gameSave.lab*150,buy:()=>{gameSave.lab++;if(gameSave.lab===5&&!gameSave.achievements.includes('Lab Builder'))gameSave.achievements.push('Lab Builder')}}
+];
+panel.innerHTML=`<div class="bannerMini"><div class="arcadeTag">ELEMENT LAB SHOP</div><div class="arcadeBrand" style="font-size:1.75rem">Science upgrades</div>${hud()}</div><div class="gameHeading">Spend game-only coins to customize your adventure</div><div class="gameShopGrid">${items.map((x,i)=>`<div class="shopItem"><strong><span aria-hidden="true">${x.emoji}</span> ${x.name}</strong><div class="tiny">${x.level}</div><p>${x.desc}</p><button ${x.cost===null||gameSave.coins<x.cost?'disabled':''} data-buy="${i}" class="${x.cost===null?'':'primary'}">${x.cost===null?'MAX LEVEL':`Buy · ${fmtCash(x.cost)}`}</button></div>`).join('')}</div><div class="shopNote">Coins, boosters and lab decorations are for this local study game only. There are no purchases, ads or external accounts. The final exams do not allow clues or shields.</div><div class="gameActions"><button class="primary" id="gShopBack">← ${'Back to arcade'}</button></div>`;
+panel.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const item=items[Number(b.dataset.buy)];if(item.cost===null||gameSave.coins<item.cost)return;gameSave.coins-=item.cost;item.buy();saveGame();showShop(from)});
+$('gShopBack').onclick=()=>{home()};
+$('gShopBack').focus();}
+
+renderHome();
+})();
+</script>
+</body>
+</html>
