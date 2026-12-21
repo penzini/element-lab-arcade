@@ -1,15 +1,21 @@
-# Element Road Rally — Science Driving Game
+# Element Road Rally — Science Driving Game v4
 
 A playable, single-player driving game for learning the **40 element names and symbols** on the teacher's *Element Flash Cards 2024* handout. [Play the game on GitHub Pages](https://penzini.github.io/element-lab-arcade/) once GitHub Pages is enabled.
 
 ## How to play
 
-- The car drives forward automatically on a scrolling three-lane road.
-- Read the element prompt. **Steer into the lane with the correct symbol or element name** before the answer gate reaches the car.
+- The car drives forward automatically on a scrolling three-lane road. **The course accelerates** as answers are correctly completed.
+- Read or **listen to the full question**. **Steer into the lane with the correct symbol or element name** before the answer gate reaches the car. The 🔊 button replays the complete question, including the chemical symbol spelled letter by letter.
 - Use **←/→**, **A/D**, number keys **1–3**, tap the lane buttons, or tap the track on a touchscreen.
 - Dodge orange traffic cones, collect golden energy pickups, and earn coins, scores and streaks.
 - After every five gates, an optional **writing pit stop** asks you to type a chemical symbol with exact capitalization. Pit stops are enabled by default and can be turned off on the home screen.
 - The teacher's clue is available as optional assistance while driving. Missed answers display the correct pairing right away.
+
+## Difficulty and narrated questions
+
+Select **Easy**, **Normal** (default), or **Hard** on the starting screen. Each setting starts at a different speed, then progressively reduces the time before answer gates reach the car as correct answers accumulate. Later learning roads also accelerate. The live pace appears on the racing dashboard in **seconds per gate**. The **Gentle movement** accommodation overrides acceleration with a steady slower pace.
+
+**Spoken prompts** reads the *entire question* aloud automatically on every gate in both directions. The replay button also works when automatic speech is turned off. Symbols are spoken as individual letters (e.g., Fe as F–E) so speech does not reveal the corresponding element name. The writing pit-stop prompt is spoken too. When narration is active, the gate does not cross before it completes (or its time-out protection releases it). Speech requires a supported browser/device voice.
 
 ## Racing modes
 
@@ -30,7 +36,8 @@ A playable, single-player driving game for learning the **40 element names and s
 
 ## Files
 
-- `index.html`: **Element Road Rally v3**, a standalone HTML/CSS/JavaScript driving game. Runs offline if downloaded.
+- `index.html`: **Element Road Rally v4**, a standalone HTML/CSS/JavaScript driving game. Runs offline if downloaded.
+- `road-rally-v3.html`: archived playable v3 before acceleration and expanded audio.
 - `classic.html`: preserved Element Lab Arcade v2 with guided learning, practice, mock tests, and mastery review.
 
 ## GitHub Pages publishing
@@ -39,4 +46,4 @@ The repository owner can enable GitHub Pages under **Settings → Pages → Depl
 
 ## Testing
 
-The v3 racing interface was tested in Chromium at desktop and phone viewports. A complete ten-gate mission was exercised, including lane steering, two typing pit stops, scores and the results screen. No browser runtime errors occurred in those tests.
+The v4 interface was checked in Chromium on desktop and mobile. An accelerated six-gate test verified automatic full-question narration, replay, lane choices, a spelling pit stop, error-free progression, and the pace dropping from 8.4 to 7.9 seconds per gate after four correct answers. Actual voice quality depends on the device/browser's available English voices.
